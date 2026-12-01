@@ -7,6 +7,15 @@ release notes for those.)
 
 ## [Unreleased]
 
+## [1.0.0-rc16]
+
+### Changed
+
+- `runtz login` shows the API token page before asking for a token.
+- Cloud scan examples start with `runtz <provider> config`, followed by
+  `runtz <provider>`. The CLI handles configuration prompts and directs users
+  to log in when authentication is missing.
+
 ## [1.0.0-rc15]
 
 ### Added

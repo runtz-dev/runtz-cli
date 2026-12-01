@@ -53,9 +53,9 @@ scripts) it fails with a hint instead of prompting.
 
 ## Log in once
 
-`runtz login` verifies a workspace token (generated in the platform) and stores
-it in `~/.config/runtz/config.json` (0600), so scan commands no longer need
-`--token`:
+`runtz login` shows https://runtz.dev/api-keys before asking for a workspace
+token, verifies it and stores it in `~/.config/runtz/config.json` (0600), so scan
+commands no longer need `--token`:
 
 ```bash
 runtz login                                  # paste the token at a hidden prompt
@@ -164,12 +164,16 @@ and scanning. This request-scoped API does not store those credentials; the CLI
 then uploads checks, findings and coverage to your workspace.
 
 ```sh
-runtz login
 runtz gcp config
 runtz gcp
 # Or: runtz aws config / runtz aws
 # Or: runtz azure config / runtz azure
 ```
+
+The CLI guides you through configuration; no fields need to be filled in on the
+site. If authentication is missing, it asks you to run `runtz login`. Use the API
+token link shown in the terminal to get a token for your destination workspace,
+then rerun the cloud config command.
 
 The first interactive provider command opens setup if needed, then scans.
 `config` by itself validates and saves without scanning. GCP asks for a project
