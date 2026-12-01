@@ -61,6 +61,7 @@ func runLogin(args []string) error {
 
 	value := strings.TrimSpace(*token)
 	if value == "" {
+		fmt.Fprintln(os.Stderr, "API token: https://runtz.dev/api-keys")
 		value, err = readTokenInteractively()
 		if err != nil {
 			return err
